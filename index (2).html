@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diamond Critical Care - Intelligence Unit</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --uti-red: #ff3e3e;
+            --uti-cyan: #00f2ff;
+            --gold: #d4af37;
+            --bg: #05070a;
+            --card: #11141d;
+            --shopee: #ee4d2d;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            margin: 0;
+            background: var(--bg);
+            color: #e0e0e0;
+            padding-bottom: 100px;
+        }
+
+        /* TICKER DE ALTA PERFORMANCE (LOJA DO DUDU) */
+        .header-ticker {
+            background: var(--gold);
+            color: #000;
+            padding: 10px 0;
+            font-weight: 900;
+            font-size: 0.75em;
+            text-transform: uppercase;
+            overflow: hidden;
+            position: sticky;
+            top: 0;
+            z-index: 5000;
+        }
+
+        .ticker-content {
+            display: inline-block;
+            white-space: nowrap;
+            animation: ticker 30s linear infinite;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        header {
+            padding: 30px 20px;
+            background: linear-gradient(to bottom, #1a1f2c, var(--bg));
+            text-align: center;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .phd-title {
+            color: var(--gold);
+            font-size: 0.6em;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 800;
+        }
+
+        .container { padding: 15px; }
+
+        /* CARDS DE UTI & CLÍNICA */
+        .clinical-panel {
+            background: var(--card);
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255,255,255,0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .panel-header {
+            color: var(--uti-cyan);
+            font-size: 0.85em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        /* ÁREA DE EVOLUÇÃO (MEMORIZAÇÃO) */
+        textarea {
+            width: 100%;
+            background: #000;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: #00ff00; /* Estilo Terminal */
+            padding: 15px;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8em;
+            box-sizing: border-box;
+            resize: none;
+        }
+
+        .btn-prime {
+            background: linear-gradient(90deg, #7928ca, #ff0080);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 700;
+            margin-top: 10px;
+            cursor: pointer;
+        }
+
+        /* TABELA DE VACINAS RÁPIDA */
+        .vax-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            font-size: 0.7em;
+        }
+
+        .vax-item {
+            background: rgba(255,255,255,0.05);
+            padding: 10px;
+            border-radius: 8px;
+            border-left: 2px solid var(--uti-cyan);
+        }
+
+        /* POP-UP VIP 3s */
+        .overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.95); display: none;
+            justify-content: center; align-items: center; z-index: 9999;
+        }
+
+        .modal {
+            background: #111; padding: 40px 20px; border-radius: 30px;
+            width: 85%; max-width: 380px; text-align: center;
+            border: 2px solid var(--gold);
+        }
+
+        /* DOCK DE NAVEGAÇÃO */
+        .dock {
+            position: fixed; bottom: 20px; left: 20px; right: 20px;
+            background: rgba(255,255,255,0.05); backdrop-filter: blur(20px);
+            height: 70px; border-radius: 25px; display: flex;
+            justify-content: space-around; align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .dock i { font-size: 1.5em; color: #555; }
+        .active-icon { color: var(--uti-cyan) !important; }
+    </style>
+</head>
+<body>
+
+<div class="header-ticker">
+    <div class="ticker-content">
+        💎 ACESSE A LOJA DO DUDU: SUPLEMENTAÇÃO AVANÇADA PARA ALTA PERFORMANCE - LINK 1: https://s.shopee.com.br/4qByiCWdRU | LINK 2: https://s.shopee.com.br/7KtJgoeFCY | LINK 3: https://s.shopee.com.br/5L8FJAb58f 💎
+    </div>
+</div>
+
+<header>
+    <div class="phd-title">Critical Care Intelligence</div>
+    <h1 style="margin: 5px 0; font-size: 1.4em;">Dra. Fernanda Diamond</h1>
+</header>
+
+<div class="container">
+
+    <div class="clinical-panel">
+        <div class="panel-header"><i class="fas fa-terminal"></i> Evolução de Enfermagem (Raciocínio)</div>
+        <textarea id="evolucao" rows="4" placeholder="Paciente estável, SatO2 98%, em ventilação mecânica..."></textarea>
+        <button class="btn-prime" onclick="salvarEvolucao()">Criptografar & Salvar</button>
+    </div>
+
+    <div class="clinical-panel" style="border-left: 4px solid var(--uti-red);">
+        <div class="panel-header" style="color: var(--uti-red);"><i class="fas fa-lungs"></i> Assistência em UTI (Ventilação)</div>
+        <p style="font-size: 0.7em; opacity: 0.8;">Protocolo PEEP / Volume Corrente (VC)</p>
+        <div class="vax-grid">
+            <div class="vax-item"><strong>PEEP:</strong> Ajuste p/ Alvéolos</div>
+            <div class="vax-item"><strong>FiO2:</strong> Menor possível</div>
+            <div class="vax-item"><strong>Frequência:</strong> 12-16 rpm</div>
+            <div class="vax-item"><strong>Modo:</strong> VCV ou PCV</div>
+        </div>
+        <button class="btn-prime" style="background: var(--uti-red);" onclick="window.open('https://www.amib.org.br')">DIRETRIZES UTI</button>
+    </div>
+
+    <div class="clinical-panel">
+        <div class="panel-header"><i class="fas fa-syringe"></i> Imunização (Referência)</div>
+        <div class="vax-grid">
+            <div class="vax-item"><strong>BCG/HepB:</strong> Nascimento</div>
+            <div class="vax-item"><strong>Penta/VIP:</strong> 2, 4 e 6 Meses</div>
+            <div class="vax-item"><strong>Tríplice:</strong> 12 Meses</div>
+            <div class="vax-item"><strong>Febre Am:</strong> 9 Meses</div>
+        </div>
+    </div>
+
+</div>
+
+<div class="overlay" id="popDudu">
+    <div class="modal">
+        <i class="fas fa-user-shield" style="font-size: 3em; color: var(--gold);"></i>
+        <h2 style="color: white; margin-top: 15px;">LOJA DO DUDU</h2>
+        <p style="font-size: 0.8em; color: #888;">Fernanda, acesse seus ativos de performance na curadoria oficial.</p>
+        <a href="https://s.shopee.com.br/4qByiCWdRU" class="btn-prime" style="text-decoration:none; display:block;">ENTRAR NA LOJA</a>
+        <p onclick="document.getElementById('popDudu').style.display='none'" style="margin-top:20px; font-size:0.75em; color: var(--uti-cyan); cursor:pointer;">ACESSAR PAINEL CLÍNICO</p>
+    </div>
+</div>
+
+<nav class="dock">
+    <a href="#"><i class="fas fa-microchip active-icon"></i></a>
+    <a href="https://wa.me/SEUNUMERO"><i class="fab fa-whatsapp"></i></a>
+    <a href="https://instagram.com"><i class="fab fa-instagram"></i></a>
+    <a href="https://www.who.int"><i class="fas fa-globe"></i></a>
+</nav>
+
+<script>
+    setTimeout(() => { document.getElementById('popDudu').style.display='flex'; }, 3000);
+
+    function salvarEvolucao() {
+        const text = document.getElementById('evolucao').value;
+        if(text) {
+            localStorage.setItem('evolucao_temp', text);
+            alert('Evolução memorizada localmente para o plantão!');
+        }
+    }
+</script>
+
+</body>
+</html>
